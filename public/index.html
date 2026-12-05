@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заметки с тегами — ЛР №7 (SQLite + Express)</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <div class="brand">
+                <span class="brand-badge">SQL</span>
+                <div>
+                    <h1>Заметки с тегами</h1>
+                    <p class="brand-sub">SQLite · Express REST API · CRUD</p>
+                </div>
+            </div>
+            <button type="button" id="theme-toggle" class="btn-outline">Тёмная тема</button>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <!-- Левая колонка: форма создания/редактирования -->
+        <section class="card">
+            <div class="card-top">
+                <h2 id="form-title">Новая заметка</h2>
+                <span id="edit-badge" class="badge badge-hidden">Редактирование</span>
+            </div>
+
+            <form id="note-form" class="form" novalidate>
+                <div class="field">
+                    <label for="note-title">Заголовок (title) *</label>
+                    <input
+                        type="text"
+                        id="note-title"
+                        placeholder="Например: Конспект по SQLite"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="field">
+                    <label for="note-body">Текст заметки (body)</label>
+                    <textarea
+                        id="note-body"
+                        rows="4"
+                        placeholder="Основные мысли, код или задачи..."
+                    ></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="note-tags">Теги через запятую (tags → JSON-массив)</label>
+                    <input
+                        type="text"
+                        id="note-tags"
+                        placeholder="Например: js, sqlite, учеба"
+                        autocomplete="off"
+                    >
+                    <span class="hint">Сохранится в БД как JSON: <code id="tags-preview">[]</code></span>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn-primary">Создать заметку (POST)</button>
+                    <button type="button" id="cancel-edit-btn" class="btn-outline hidden">Отмена</button>
+                </div>
+            </form>
+
+            <div class="quick-tests">
+                <span class="hint">Быстрая проверка валидации на защите:</span>
+                <div class="quick-tests-row">
+                    <button type="button" id="test-empty-title-btn" class="btn-danger-outline">
+                        Тест 400: пустой title
+                    </button>
+                    <button type="button" id="test-bad-tags-btn" class="btn-danger-outline">
+                        Тест 400: невалидные tags
+                    </button>
+                </div>
+            </div>
+
+            <div id="status-alert" class="alert hidden" role="status"></div>
+        </section>
+
+        <!-- Правая колонка: фильтр и список заметок -->
+        <section class="right-column">
+            <div class="card">
+                <div class="card-top">
+                    <h2>Список заметок</h2>
+                    <span id="notes-count" class="badge">0 шт.</span>
+                </div>
+
+                <form id="filter-form" class="filter-bar">
+                    <input
+                        type="text"
+                        id="filter-tag-input"
+                        placeholder="Поиск по тегу (например: js)"
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="btn-primary btn-compact">Найти</button>
+                    <button type="button" id="reset-filter-btn" class="btn-outline btn-compact">Сбросить</button>
+                </form>
+
+                <div id="active-filter-info" class="active-filter hidden"></div>
+                <div id="notes-list" class="notes-list"></div>
+            </div>
+
+            <!-- Панель лога последнего API-запроса -->
+            <div class="card api-log-card">
+                <div class="card-top">
+                    <h3>Последний запрос к API</h3>
+                    <span id="api-status-badge" class="badge">—</span>
+                </div>
+                <div class="api-request-line">
+                    <code id="api-method-url">GET /api/notes</code>
+                </div>
+                <pre id="api-json-preview" class="json-box">[]</pre>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Лабораторная работа №7 · Вариант 16 · Мамедов Наиль Закирович (гр. 932404)</p>
+        </div>
+    </footer>
+
+    <script src="/script.js"></script>
+</body>
+</html>
